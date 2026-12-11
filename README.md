@@ -134,6 +134,7 @@ chat-app/
 ├── tsconfig.json
 ├── tsconfig.node.json
 ├── tailwind.config.js
+├── vercel.json
 ├── vite.config.ts
 └── README.md
 ```
@@ -162,15 +163,28 @@ npm run dev
 App runs at:  
 http://localhost:5173
 
-🚀 Deployment (Vercel)
+🚀 Deployment Workflow (GitHub + Vercel)
 
-Framework: Vite  
-Build Command: npm run build  
-Output: dist  
+This repository is connected to **Vercel** via the **Vercel GitHub App** (`https://chat-app-eta-ochre.vercel.app`):
 
-Environment Variables:
-- VITE_API_BASE_URL
-- VITE_WS_BASE_URL
+- **Automatic Production Deploys:** Every push to `main` on GitHub automatically triggers a production build and deployment on Vercel.
+- **Preview Deploys:** Pull requests and non-`main` branches automatically receive preview deployment URLs.
+- **SPA Routing:** `vercel.json` rewrites all client-side routes to `/index.html` so React Router paths (`/login`, `/signup`, `/rooms`, `/chat/:roomId`, `/invite/:code`) work on direct navigation and refresh.
+
+**Build Settings:**
+- Framework: `Vite`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+**Environment Variables (configured in Vercel Project Settings):**
+- `VITE_API_BASE_URL`
+- `VITE_WS_BASE_URL`
+
+**Manual Production Deploy via Vercel CLI:**
+```bash
+vercel link --project chat-app
+vercel --prod
+```
 
 🎯 Why This Project Matters
 

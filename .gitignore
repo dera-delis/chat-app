@@ -25,3 +25,8 @@ dist-ssr
 config.bat
 
 # Keep secrets and local editor settings out of git
+.env
+.env.*
+.vercel
+.vscode/*
+
